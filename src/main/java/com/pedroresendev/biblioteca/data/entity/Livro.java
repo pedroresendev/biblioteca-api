@@ -1,13 +1,16 @@
 package com.pedroresendev.biblioteca.data.entity;
 
+import com.pedroresendev.biblioteca.data.dto.request.LivroRequestDTO;
 import jakarta.persistence.*;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import java.time.LocalDate;
 
 @Getter
 @Setter
+@NoArgsConstructor
 @Entity
 @Table(name = "livro")
 public class Livro {
@@ -24,4 +27,10 @@ public class Livro {
 
     @Column(name = "data_lancamento", nullable = false)
     private LocalDate dataLancamento;
+
+    public Livro(LivroRequestDTO livroRequestDTO){
+        this.nome = livroRequestDTO.nome();
+        this.autor = livroRequestDTO.autor();
+        this.dataLancamento = livroRequestDTO.dataLancamento();
+    }
 }
